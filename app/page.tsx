@@ -1,65 +1,172 @@
-import Image from "next/image";
+"use client";
+
+import { MoveRight } from "lucide-react";
+import { interiors } from "@/data/interiors";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import RoomScrollCanvas from "@/components/RoomScrollCanvas";
+import TextOverlay from "@/components/TextOverlay";
+import { motion } from "framer-motion";
 
 export default function Home() {
+  const room = interiors[0];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main className="bg-black text-white selection:bg-primary-500 selection:text-black min-h-screen">
+      <Navbar />
+
+      {/* Hero Section */}
+      <section className="relative h-screen w-full flex items-center justify-center overflow-hidden">
+        {/* Hero Background using the first frame */}
+        <motion.div 
+          initial={{ scale: 1.1 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 10, ease: "easeOut" }}
+          className="absolute inset-0 bg-cover bg-center z-0"
+          style={{ backgroundImage: `url(${room.folderPath}/ezgif-frame-001.jpg)` }}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        <div className="absolute inset-0 bg-black/50 z-10" />
+        
+        <div className="relative z-20 flex flex-col items-center text-center px-4 mt-20">
+          <motion.p 
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.5, ease: "easeOut" }}
+            className="text-primary-400 tracking-[0.4em] text-xs md:text-sm uppercase mb-8"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+            {room.tagline}
+          </motion.p>
+          <motion.h1 
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2, delay: 0.7, ease: "easeOut" }}
+            className="text-5xl md:text-7xl lg:text-8xl font-light tracking-tight mb-8"
+          >
+            {room.name}
+          </motion.h1>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1, delay: 1.5 }}
+            className="flex flex-col items-center gap-6 mt-16"
+          >
+            <p className="text-xs tracking-[0.3em] uppercase text-white/50">Scroll to explore</p>
+            <motion.div 
+              animate={{ y: [0, 10, 0] }}
+              transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
+              className="w-[1px] h-20 bg-gradient-to-b from-white/50 to-transparent" 
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </motion.div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Scrollytelling Experience */}
+      <section className="relative w-full bg-black">
+        <RoomScrollCanvas folderPath={room.folderPath} frameCount={200} />
+        
+        {/* Texts that scroll over the canvas */}
+        <div className="absolute inset-0 pointer-events-none flex flex-col" style={{ height: "400vh" }}>
+          {room.sections.map((section, idx) => (
+             <TextOverlay 
+                key={idx} 
+                title={section.title} 
+                subtitle={section.subtitle} 
+                align={idx % 2 === 0 ? "left" : "right"} 
+             />
+          ))}
+        </div>
+      </section>
+
+      {/* Details / Gallery */}
+      <section className="py-32 md:py-48 px-6 md:px-12 bg-neutral-950 border-t border-white/5">
+         <div className="container mx-auto">
+            <div className="grid md:grid-cols-2 gap-20 items-center">
+              <div>
+                <motion.h2 
+                  initial={{ opacity: 0, x: -50 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, margin: "-100px" }}
+                  transition={{ duration: 0.8 }}
+                  className="text-4xl md:text-6xl font-light tracking-wide mb-10"
+                >
+                  The Details.
+                </motion.h2>
+                <motion.p 
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1, delay: 0.2 }}
+                  className="text-xl md:text-2xl text-white/60 font-light mb-16 max-w-lg leading-relaxed"
+                >
+                  {room.description}
+                </motion.p>
+                <div className="space-y-6">
+                  {room.features.map((feature, i) => (
+                    <motion.div 
+                      key={i} 
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.5, delay: 0.3 + i * 0.1 }}
+                      className="flex items-center gap-6 border-b border-white/10 pb-6"
+                    >
+                      <span className="text-primary-500 text-sm tracking-[0.2em] font-medium">0{i + 1}</span>
+                      <span className="text-xl font-light">{feature}</span>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-6 relative">
+                <motion.img 
+                  initial={{ opacity: 0, scale: 0.9, rotate: 0 }}
+                  whileInView={{ opacity: 1, scale: 1, rotate: -2 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1 }}
+                  src={`${room.folderPath}/ezgif-frame-040.jpg`} 
+                  alt="Detail 1" 
+                  className="w-full h-[40vh] object-cover shadow-2xl shadow-black/50" 
+                />
+                <motion.img 
+                  initial={{ opacity: 0, scale: 0.9, rotate: 0 }}
+                  whileInView={{ opacity: 1, scale: 1, rotate: 2 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1, delay: 0.3 }}
+                  src={`${room.folderPath}/ezgif-frame-160.jpg`} 
+                  alt="Detail 2" 
+                  className="w-full h-[40vh] object-cover mt-12 shadow-2xl shadow-black/50" 
+                />
+              </div>
+            </div>
+         </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-48 px-6 text-center bg-black relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary-500 via-transparent to-transparent pointer-events-none" />
+        <div className="relative z-10 flex flex-col items-center">
+          <motion.h2 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="text-5xl md:text-7xl lg:text-8xl font-light mb-12 max-w-4xl leading-tight"
+          >
+            Design completely tailored to you.
+          </motion.h2>
+          <motion.button 
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="group flex items-center justify-center gap-4 bg-white text-black px-10 py-5 rounded-sm text-sm uppercase tracking-[0.2em] hover:bg-primary-100 transition-all duration-300"
+          >
+            Book a Consultation
+            <MoveRight className="group-hover:translate-x-2 transition-transform duration-300" size={18} />
+          </motion.button>
+        </div>
+      </section>
+
+      <Footer />
+    </main>
   );
 }

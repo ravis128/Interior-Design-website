@@ -1,15 +1,26 @@
 @import "tailwindcss";
 
+@theme {
+  --color-primary-50: #FAF9F6;
+  --color-primary-100: #F5F5F0;
+  --color-primary-200: #EBEBE6;
+  --color-primary-300: #E0E0DB;
+  --color-primary-400: #D6D6D1;
+  --color-primary-500: #D7CCC8;
+  --color-primary-600: #C2B7B3;
+  --color-primary-700: #ADA39E;
+  --color-primary-800: #998F8A;
+
+  --color-accent-400: #D4AF37;
+  --color-accent-500: #C5A017;
+  --color-accent-600: #B69100;
+  
+  --font-sans: var(--font-outfit), sans-serif;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,8 +30,29 @@
   }
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  background: linear-gradient(to bottom, #ECEFF1, #CFD8DC);
+  background-attachment: fixed;
+}
+
+/* Hide scrollbars but keep functionality */
+::-webkit-scrollbar {
+  display: none;
+}
+* {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+/* Custom Selection */
+::selection {
+  background-color: var(--color-primary-500);
+  color: #1a1a1a;
 }
