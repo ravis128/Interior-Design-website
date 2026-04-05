@@ -114,7 +114,7 @@ export default function RoomScrollCanvas({ folderPath, frameCount = 200 }: RoomS
   });
 
   return (
-    <div ref={containerRef} className="relative h-[400vh] w-full bg-black">
+    <div ref={containerRef} className="relative h-[800vh] w-full bg-black">
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         <canvas ref={canvasRef} className="h-full w-full object-cover" />
         <div className="absolute inset-0 bg-black/20 pointer-events-none" />

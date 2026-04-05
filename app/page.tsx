@@ -65,7 +65,7 @@ export default function Home() {
         <RoomScrollCanvas folderPath={room.folderPath} frameCount={200} />
         
         {/* Texts that scroll over the canvas */}
-        <div className="absolute inset-0 pointer-events-none flex flex-col" style={{ height: "400vh" }}>
+        <div className="absolute inset-0 pointer-events-none flex flex-col" style={{ height: "800vh" }}>
           {room.sections.map((section, idx) => (
              <TextOverlay 
                 key={idx} 
